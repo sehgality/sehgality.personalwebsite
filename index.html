@@ -80,6 +80,7 @@ nav ul a:hover{color:var(--green)}
 .skills li{list-style:none;border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
 .skills{padding:0;margin:8px 0 0}
 .about h3{font-size:18px;margin-top:6px}
+.cv{display:block;width:100%;height:min(1100px,130vw);min-height:520px;border:1px solid var(--line);border-radius:8px;background:#fff}
 footer{background:var(--ink);color:var(--bg)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
 footer h2{font-size:clamp(30px,4vw,48px)}
@@ -99,16 +100,17 @@ footer .btn.primary{background:var(--green);border-color:var(--green);color:var(
   <div class="wrap">
     <nav>
       <a class="mark" href="#top">Aidan Sehgal</a>
-      <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+      <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#resume">Résumé</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
     <div class="hero" id="top">
       <div>
         <h1>I build perception and autonomy software for robots, drones and cars.</h1>
-        <p>Computer Engineering student at Cal Poly, class of 2029. I'm currently working on computer vision at Winter, a Y Combinator–backed startup. Before that: camera and LiDAR fusion on Jetson hardware, autonomous wildfire search, and a few AI-powered apps.</p>
+        <p>Computer Engineering student at Cal Poly, class of 2029. I'm a founding engineer at Winter (YC W27), building computer vision and autonomy for search-and-rescue drones. Before that: camera and LiDAR fusion on Jetson hardware, autonomous wildfire search, and a few AI-powered apps.</p>
       </div>
       <div class="links">
         <a class="btn primary" href="#work">See projects</a>
         <a class="btn" href="https://github.com/sehgality">GitHub</a>
+        <a class="btn" href="#resume">Résumé</a>
         <a class="btn" href="https://www.linkedin.com/in/aidansehgal/">LinkedIn</a>
       </div>
     </div>
@@ -130,14 +132,21 @@ footer .btn.primary{background:var(--green);border-color:var(--green);color:var(
       <p>I like work where software meets hardware: models that have to run fast on a Jetson, sensors that have to agree with each other, and simulations that catch bugs before anything flies.</p>
       <p>I study Computer Engineering at Cal Poly (class of 2029).</p>
       <h3>Now</h3>
-      <p>Computer vision at <strong>Winter</strong>, a Y Combinator–backed startup.</p>
+      <p>Founding engineer for computer vision and autonomy at <strong>Winter</strong> (YC W27), a search-and-rescue drone startup.</p>
       <h3>Teams</h3>
-      <p>PROVE autonomous EV (perception) · Cal Poly × Northrop Grumman Collaboration Project (NGCP)</p>
+      <p>Cal Poly PROVE autonomous EV (autonomy engineer, computer vision) · Northrop Grumman × Cal Poly Collaboration Project (computer vision and autonomy engineer)</p>
     </div>
     <div>
       <h3>Tools I use</h3>
       <ul class="skills" id="skills"></ul>
     </div>
+  </div>
+</section>
+
+<section class="band" id="resume">
+  <div class="wrap">
+    <div class="sec-head"><h2>Résumé</h2><p><a class="btn primary" href="resume.pdf">Open PDF</a></p></div>
+    <object class="cv" data="resume.pdf#view=FitH" type="application/pdf"><p>Your browser can't show the PDF here. <a href="resume.pdf">Open the résumé</a> instead.</p></object>
   </div>
 </section>
 
