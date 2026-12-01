@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Aidan: perception and autonomy software for robots, drones and cars. Projects and contact.">
-<title>Aidan Portfolio</title>
+<meta name="description" content="Aidan Sehgal: perception and autonomy software for robots, drones and cars. Projects and contact.">
+<title>Aidan Sehgal</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -73,8 +73,7 @@ nav ul a:hover{color:var(--green)}
 .bench .best i{background:var(--green)}
 .bench em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .about{background:var(--mist)}
-.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
-.photo{aspect-ratio:1;border:2px dashed var(--green);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--soft);padding:16px;font-size:15px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
 .about h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
 .about p{margin:0 0 12px;max-width:62ch}
 .skills{display:flex;flex-wrap:wrap;gap:8px}
@@ -88,9 +87,9 @@ footer p{margin:8px 0 0;opacity:.8}
 footer .btn{border-color:var(--bg)}
 footer .btn.primary{background:var(--green);border-color:var(--green);color:var(--onGreen)}
 .note{font-size:13px;opacity:.7;margin-top:28px}
-@media(max-width:900px){.proj{grid-template-columns:minmax(0,180px) minmax(0,1fr)}.proj .facts{grid-column:1/-1}.about-grid{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.about-grid>:last-child{grid-column:1/-1}}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,180px) minmax(0,1fr)}.proj .facts{grid-column:1/-1}}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}.proj svg{max-width:280px}.about-grid{grid-template-columns:minmax(0,1fr)}.photo{max-width:200px}nav ul{gap:14px}}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}.proj svg{max-width:280px}.about-grid{grid-template-columns:minmax(0,1fr)}nav ul{gap:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -99,18 +98,18 @@ footer .btn.primary{background:var(--green);border-color:var(--green);color:var(
 <div class="band" style="padding-block:0 clamp(28px,4vw,56px)">
   <div class="wrap">
     <nav>
-      <a class="mark" href="#top">Aidan <span class="todo">last name?</span></a>
+      <a class="mark" href="#top">Aidan Sehgal</a>
       <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
     </nav>
     <div class="hero" id="top">
       <div>
         <h1>I build perception and autonomy software for robots, drones and cars.</h1>
-        <p>Cal Poly student working on edge AI: camera and LiDAR fusion on Jetson hardware, autonomous wildfire search, and a few AI-powered apps along the way. <span class="todo">add major + year</span></p>
+        <p>Computer Engineering student at Cal Poly, class of 2029. I'm currently working on computer vision at Winter, a Y Combinator–backed startup. Before that: camera and LiDAR fusion on Jetson hardware, autonomous wildfire search, and a few AI-powered apps.</p>
       </div>
       <div class="links">
         <a class="btn primary" href="#work">See projects</a>
         <a class="btn" href="https://github.com/sehgality">GitHub</a>
-        <a class="btn" href="#contact">Résumé <span class="todo" style="margin-left:6px">link</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/aidansehgal/">LinkedIn</a>
       </div>
     </div>
     <div class="plates" id="plates"></div>
@@ -126,13 +125,14 @@ footer .btn.primary{background:var(--green);border-color:var(--green);color:var(
 
 <section class="band about" id="about">
   <div class="wrap about-grid">
-    <div class="photo">Your photo goes here<br>(square, any size)</div>
     <div>
       <h2>About</h2>
       <p>I like work where software meets hardware: models that have to run fast on a Jetson, sensors that have to agree with each other, and simulations that catch bugs before anything flies.</p>
-      <p><span class="todo">Write 2–3 sentences in your own words: where you study, what you're focused on, what you're looking for (internships, research, full-time).</span></p>
+      <p>I study Computer Engineering at Cal Poly (class of 2029).</p>
+      <h3>Now</h3>
+      <p>Computer vision at <strong>Winter</strong>, a Y Combinator–backed startup.</p>
       <h3>Teams</h3>
-      <p>PROVE autonomous EV (perception) · Cal Poly × Northrop Grumman Collaboration Project (NGCP) <span class="todo">confirm roles</span></p>
+      <p>PROVE autonomous EV (perception) · Cal Poly × Northrop Grumman Collaboration Project (NGCP)</p>
     </div>
     <div>
       <h3>Tools I use</h3>
@@ -145,21 +145,21 @@ footer .btn.primary{background:var(--green);border-color:var(--green);color:var(
   <div class="wrap">
     <div>
       <h2>Let's build something.</h2>
-      <p>Email: <span class="todo">your email</span> · LinkedIn: <span class="todo">your link</span></p>
+      <p>Find me on <a href="https://www.linkedin.com/in/aidansehgal/">LinkedIn</a> or <a href="https://github.com/sehgality">GitHub</a>.</p>
     </div>
     <div class="links">
-      <a class="btn primary" href="https://github.com/sehgality">github.com/sehgality</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/aidansehgal/">LinkedIn</a>
+      <a class="btn" href="https://github.com/sehgality">GitHub</a>
     </div>
   </div>
-  <div class="wrap note">Draft. Yellow tags mark details still to fill in.</div>
 </footer>
 
 <script>
 {
 const P=[
  {id:'wildfire',name:'Wildfire detection drone',short:'Autonomous thermal search sim',tag:'Simulation · Autonomy',date:'Nov 2026',
-  body:'A six-degree-of-freedom quadrotor simulation in Elodin. The drone searches a 15 m disk on a 32-waypoint loiter circle, spots a heat source with a simulated LWIR camera, then tracks and descends to a stable hover above it. It is a quadcopter analog of the NGCP wildfire mission, built so mission logic can be fault-injected and regression-tested without flying hardware.',
-  facts:[['Stack','Python, Elodin'],['Sensor','128×128 LWIR at 30 Hz'],['Testing','96-run Monte Carlo fault campaign'],['Faults','8 conditions, 5 blind oracles']],
+  body:'A six-degree-of-freedom quadrotor simulation built on Elodin, an aerospace simulation platform from a Y Combinator–backed startup (Winter 2024 batch). The drone searches a 15 m disk on a 32-waypoint loiter circle, spots a heat source with a simulated LWIR camera, then tracks and descends to a stable hover above it. It is a quadcopter analog of the NGCP wildfire mission, built so mission logic can be fault-injected and regression-tested without flying hardware.',
+  facts:[['Stack','Python, Elodin (YC W24)'],['Sensor','128×128 LWIR at 30 Hz'],['Testing','96-run Monte Carlo fault campaign'],['Faults','8 conditions, 5 blind oracles']],
   links:[['Demo video','https://youtu.be/K36iTDV0toE'],['Code','https://github.com/sehgality/elodin-wildfire-detection']]},
  {id:'fusion',name:'PROVE perception',short:'Camera + LiDAR fusion',tag:'ROS2 · Jetson Orin Nano',date:'Oct 2026',
   body:'The perception stack for the PROVE autonomous EV. Three cameras and an Ouster OS1 LiDAR feed a Jetson Orin Nano over ROS2; it outputs labeled 3D boxes with LiDAR-measured distance, a labeled point cloud, and lane polylines on the ground plane, viewed in RViz2 on an operator laptop. Runs end to end from Isaac Sim.',
@@ -168,7 +168,7 @@ const P=[
  {id:'swipe',name:'MustangMatch',short:'AI friend-finder for Cal Poly',tag:'Hackathon · Codebox Hacks',date:'Sep 2026',
   body:'Meeting people outside your dorm or major at Cal Poly is mostly luck. MustangMatch has Claude normalize each student’s interests and score every pair for compatibility with a one-line reason, then serves a swipe deck ranked by that score. Mutual likes unlock contact info.',
   facts:[['Stack','Next.js 16, Supabase, Tailwind'],['AI','Claude API, cached per pair'],['Built for','Cal Poly Codebox Hacks']],
-  links:[['Live app','https://mustang-match.vercel.app'],['Code','https://github.com/sehgality/mustang-match']]},
+  links:[['Demo video','https://www.youtube.com/watch?v=e9mpf3tdvUo'],['Live app','https://mustang-match.vercel.app'],['Code','https://github.com/sehgality/mustang-match']]},
  {id:'lanes',name:'Cone + lane detection',short:'PROVE autonomy CV project',tag:'Computer vision',date:'Sep 2026',
   body:'Built for the PROVE Autonomy subteam recruitment project. Two deliberately different techniques on one video feed: a fine-tuned YOLOv8n for traffic cones, and classical CV (bird’s-eye warp, thresholding, sliding windows, polynomial fit) for lane lines. Outputs annotated video and per-frame JSON.',
   facts:[['Precision','0.826'],['Recall','0.793'],['mAP50','0.821'],['Training','50 epochs on a Colab T4']],
