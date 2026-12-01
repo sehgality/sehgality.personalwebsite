@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Aidan: perception and autonomy software for robots, drones and cars. Projects and contact.">
+<title>Aidan Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a student engineer's portfolio, shown to recruiters and teams
+   IDEA an engineer's plate sheet: each project drawn as its own technical plate
+   PICTURE a wall of seven one-ink plates (drone search, lidar boxes, lanes, benchmark, pose, swipe deck, quest route)
+   COLOUR white ground, ink #0b0b10, signal green #00a862 band, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/600 + Inter
+   LAYOUT laptop: name + intro across top with links at right, plate wall full width beneath; phone: stacked, plates 2-up */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--soft:light-dark(#4a4f57,#a9bdb2);--line:light-dark(#dfe5e1,#1f3328);--green:light-dark(#00a862,#2fd48a);--mist:light-dark(#eafaf2,#0d2318);--onGreen:light-dark(#ffffff,#04110a);--todo:light-dark(#fff6d6,#2a2610);--todoInk:light-dark(#6b5200,#f0d77a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px}
+nav .mark{font-family:"Space Grotesk";font-weight:600;font-size:20px;text-decoration:none}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--soft);font-weight:500}
+nav ul a:hover{color:var(--green)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end;padding-top:8px}
+.hero h1{font-size:clamp(36px,4.6vw,56px);font-weight:600}
+.hero p{font-size:18px;color:var(--soft);max-width:62ch;margin:16px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary:hover{background:var(--green);color:var(--onGreen)}
+.todo{background:var(--todo);color:var(--todoInk);border-radius:6px;padding:1px 7px;font-size:.92em;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px}
+.plate{background:var(--bg);text-decoration:none;display:flex;flex-direction:column;padding:14px 14px 12px;transition:background .15s}
+.plate:hover{background:var(--mist)}
+.plate svg{width:100%;height:auto;aspect-ratio:10/7;display:block}
+.plate b{font-family:"Space Grotesk";font-size:17px;font-weight:600;margin-top:8px}
+.plate span{font-size:14px;color:var(--soft)}
+.plate.count{background:var(--green);color:var(--onGreen);justify-content:space-between}
+.plate.count:hover{background:var(--green)}
+.plate.count strong{font-family:"Space Grotesk";font-size:clamp(56px,7vw,88px);line-height:1;font-weight:600}
+.plate.count span{color:var(--onGreen);font-size:15px}
+.g{stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gf{fill:var(--ink)}
+.ga{stroke:var(--green);fill:none;stroke-width:2.5}
+.gaf{fill:var(--green)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px)}
+.sec-head p{margin:0;color:var(--soft);max-width:52ch}
+.proj{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,260px);gap:28px;padding-block:28px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.proj svg{width:100%;height:auto;aspect-ratio:10/7}
+.proj h3{font-size:26px;font-weight:600}
+.proj .tag{color:var(--green);font-weight:600;font-size:14px;margin:0 0 6px}
+.proj p{margin:10px 0 0}
+.facts{list-style:none;margin:0;padding:0;font-size:15px}
+.facts li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.facts li span:first-child{color:var(--soft)}
+.facts li span:last-child{text-align:right;font-weight:500}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-weight:600}
+.plinks a{color:var(--green);text-decoration:none}
+.plinks a:hover{text-decoration:underline}
+.bench{margin-top:14px;display:grid;gap:6px}
+.bench div{display:grid;grid-template-columns:48px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.bench i{display:block;height:14px;background:var(--ink);border-radius:2px}
+.bench .best i{background:var(--green)}
+.bench em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.about{background:var(--mist)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.photo{aspect-ratio:1;border:2px dashed var(--green);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--soft);padding:16px;font-size:15px}
+.about h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.about p{margin:0 0 12px;max-width:62ch}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills li{list-style:none;border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.skills{padding:0;margin:8px 0 0}
+.about h3{font-size:18px;margin-top:6px}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{font-size:clamp(30px,4vw,48px)}
+footer p{margin:8px 0 0;opacity:.8}
+footer .btn{border-color:var(--bg)}
+footer .btn.primary{background:var(--green);border-color:var(--green);color:var(--onGreen)}
+.note{font-size:13px;opacity:.7;margin-top:28px}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,180px) minmax(0,1fr)}.proj .facts{grid-column:1/-1}.about-grid{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.about-grid>:last-child{grid-column:1/-1}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.links{justify-content:flex-start}.plates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proj{grid-template-columns:minmax(0,1fr)}.proj svg{max-width:280px}.about-grid{grid-template-columns:minmax(0,1fr)}.photo{max-width:200px}nav ul{gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="band" style="padding-block:0 clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <nav>
+      <a class="mark" href="#top">Aidan <span class="todo">last name?</span></a>
+      <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+    </nav>
+    <div class="hero" id="top">
+      <div>
+        <h1>I build perception and autonomy software for robots, drones and cars.</h1>
+        <p>Cal Poly student working on edge AI: camera and LiDAR fusion on Jetson hardware, autonomous wildfire search, and a few AI-powered apps along the way. <span class="todo">add major + year</span></p>
+      </div>
+      <div class="links">
+        <a class="btn primary" href="#work">See projects</a>
+        <a class="btn" href="https://github.com/sehgality">GitHub</a>
+        <a class="btn" href="#contact">Résumé <span class="todo" style="margin-left:6px">link</span></a>
+      </div>
+    </div>
+    <div class="plates" id="plates"></div>
+  </div>
+</div>
+
+<section class="band" id="work" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Projects</h2><p>Most recent first. Robotics and autonomy work, then apps I've shipped.</p></div>
+    <div id="projects"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap about-grid">
+    <div class="photo">Your photo goes here<br>(square, any size)</div>
+    <div>
+      <h2>About</h2>
+      <p>I like work where software meets hardware: models that have to run fast on a Jetson, sensors that have to agree with each other, and simulations that catch bugs before anything flies.</p>
+      <p><span class="todo">Write 2–3 sentences in your own words: where you study, what you're focused on, what you're looking for (internships, research, full-time).</span></p>
+      <h3>Teams</h3>
+      <p>PROVE autonomous EV (perception) · Cal Poly × Northrop Grumman Collaboration Project (NGCP) <span class="todo">confirm roles</span></p>
+    </div>
+    <div>
+      <h3>Tools I use</h3>
+      <ul class="skills" id="skills"></ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's build something.</h2>
+      <p>Email: <span class="todo">your email</span> · LinkedIn: <span class="todo">your link</span></p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="https://github.com/sehgality">github.com/sehgality</a>
+    </div>
+  </div>
+  <div class="wrap note">Draft. Yellow tags mark details still to fill in.</div>
+</footer>
+
+<script>
+{
+const P=[
+ {id:'wildfire',name:'Wildfire detection drone',short:'Autonomous thermal search sim',tag:'Simulation · Autonomy',date:'Nov 2026',
+  body:'A six-degree-of-freedom quadrotor simulation in Elodin. The drone searches a 15 m disk on a 32-waypoint loiter circle, spots a heat source with a simulated LWIR camera, then tracks and descends to a stable hover above it. It is a quadcopter analog of the NGCP wildfire mission, built so mission logic can be fault-injected and regression-tested without flying hardware.',
+  facts:[['Stack','Python, Elodin'],['Sensor','128×128 LWIR at 30 Hz'],['Testing','96-run Monte Carlo fault campaign'],['Faults','8 conditions, 5 blind oracles']],
+  links:[['Demo video','https://youtu.be/K36iTDV0toE'],['Code','https://github.com/sehgality/elodin-wildfire-detection']]},
+ {id:'fusion',name:'PROVE perception',short:'Camera + LiDAR fusion',tag:'ROS2 · Jetson Orin Nano',date:'Oct 2026',
+  body:'The perception stack for the PROVE autonomous EV. Three cameras and an Ouster OS1 LiDAR feed a Jetson Orin Nano over ROS2; it outputs labeled 3D boxes with LiDAR-measured distance, a labeled point cloud, and lane polylines on the ground plane, viewed in RViz2 on an operator laptop. Runs end to end from Isaac Sim.',
+  facts:[['Stack','ROS2 Humble, YOLOv8, Python'],['Sensors','3 cameras, Ouster OS1'],['Fusion','Frustum + DBSCAN per detection'],['Lanes','HLS, Canny, RANSAC ground plane']],
+  links:[['Code','https://github.com/sehgality/prove-perception']]},
+ {id:'swipe',name:'MustangMatch',short:'AI friend-finder for Cal Poly',tag:'Hackathon · Codebox Hacks',date:'Sep 2026',
+  body:'Meeting people outside your dorm or major at Cal Poly is mostly luck. MustangMatch has Claude normalize each student’s interests and score every pair for compatibility with a one-line reason, then serves a swipe deck ranked by that score. Mutual likes unlock contact info.',
+  facts:[['Stack','Next.js 16, Supabase, Tailwind'],['AI','Claude API, cached per pair'],['Built for','Cal Poly Codebox Hacks']],
+  links:[['Live app','https://mustang-match.vercel.app'],['Code','https://github.com/sehgality/mustang-match']]},
+ {id:'lanes',name:'Cone + lane detection',short:'PROVE autonomy CV project',tag:'Computer vision',date:'Sep 2026',
+  body:'Built for the PROVE Autonomy subteam recruitment project. Two deliberately different techniques on one video feed: a fine-tuned YOLOv8n for traffic cones, and classical CV (bird’s-eye warp, thresholding, sliding windows, polynomial fit) for lane lines. Outputs annotated video and per-frame JSON.',
+  facts:[['Precision','0.826'],['Recall','0.793'],['mAP50','0.821'],['Training','50 epochs on a Colab T4']],
+  links:[['Code','https://github.com/sehgality/prove-mila-cv-detection']]},
+ {id:'bench',name:'TensorRT precision benchmark',short:'FP32 vs FP16 vs INT8 on Jetson',tag:'Edge AI · Benchmarking',date:'Aug 2026',
+  body:'Benchmarked SSD-MobileNet-v2 on a Jetson Orin Nano at three TensorRT precisions, measuring latency, confidence and power. Found that jetson-inference silently ignored the --precision flag for built-in models, so every “FP32” run was really FP16, and patched it in three lines.',
+  facts:[['FP16 vs FP32','1.53× faster'],['INT8 efficiency','+21% FPS per watt'],['Runs','515 timed inferences each']],
+  bench:[['FP32',13.8],['FP16',23.4],['INT8',28.2]],
+  links:[['Write-up + patch','https://github.com/sehgality/jetson-trt-precision-benchmark']]},
+ {id:'pose',name:'GesturePilot',short:'Control a laptop by waving',tag:'Jetson Nano · PoseNet',date:'Jul 2026',
+  body:'A Jetson Nano running PoseNet watches you and sends gestures over UDP to your laptop: swipe to change slides, raise both hands to pause, raise one hand to change volume. Includes a live browser dashboard of the camera feed and gesture log.',
+  facts:[['Stack','Python, PoseNet, OpenCV'],['Link','UDP over WiFi'],['Gestures','5 mapped actions']],
+  links:[['Demo video','https://www.youtube.com/watch?v=T-TqokT0JZE'],['Code','https://github.com/sehgality/GesturePilot']]},
+ {id:'route',name:'SideQuest',short:'AI real-world adventure quests',tag:'Web app',date:'Jun 2026',
+  body:'Tell it how much time you have and how you’re getting around; it picks a short route of real nearby places and writes a quest around them. A scoring engine picks the stops from OpenStreetMap and Google Places, weighted by weather; Claude only writes the story.',
+  facts:[['Stack','Next.js 14, Supabase/PostGIS'],['Data','OSM, Google Places, OpenWeather'],['AI','Claude Haiku for copy']],
+  links:[['Live app','https://side-quest-two-eta.vercel.app/'],['Code','https://github.com/sehgality/SideQuest.ai']]}
+];
+const skills=['Python','TypeScript','ROS2','NVIDIA Jetson','TensorRT','YOLOv8','OpenCV','Ultralytics','Next.js','Supabase','Claude API','Elodin sim'];
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const G={
+ wildfire(){let s='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2;s+=`<circle class="gf" cx="${100+52*Math.cos(a)}" cy="${70+52*Math.sin(a)*.62}" r="1.8"/>`}
+  return s+`<g transform="translate(128,82)">${[18,12,6].map((r,i)=>`<ellipse class="${i==2?'gaf':'ga'}" rx="${r}" ry="${r*.62}"/>`).join('')}</g>
+  <g transform="translate(70,40)"><line class="g" x1="-14" y1="-8" x2="14" y2="8"/><line class="g" x1="-14" y1="8" x2="14" y2="-8"/>${[[-14,-8],[14,8],[-14,8],[14,-8]].map(([x,y])=>`<ellipse class="g" cx="${x}" cy="${y}" rx="7" ry="3"/>`).join('')}<rect class="gf" x="-5" y="-4" width="10" height="8" rx="2"/></g>
+  <path class="ga" stroke-dasharray="4 4" d="M74 46 Q104 50 124 76"/>`},
+ fusion(){seed=11;let s='';for(let i=0;i<140;i++){const x=10+rnd()*180,y=30+rnd()*100;s+=`<circle class="gf" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.1" opacity=".55"/>`}
+  for(let i=0;i<40;i++){s+=`<circle class="gaf" cx="${(72+rnd()*52).toFixed(1)}" cy="${(58+rnd()*42).toFixed(1)}" r="1.6"/>`}
+  return s+`<path class="ga" d="M70 60 L120 60 L120 102 L70 102 Z M70 60 L84 48 L134 48 L120 60 M134 48 L134 90 L120 102"/><text x="70" y="42" font-size="12" font-family="Space Grotesk" fill="var(--green)">car · 14.2 m</text>`},
+ swipe(){return [[-12,.5],[-5,.75]].map(([r,o])=>`<rect class="g" x="66" y="18" width="68" height="104" rx="8" transform="rotate(${r} 100 120)" opacity="${o}"/>`).join('')+
+  `<g transform="rotate(8 100 120)"><rect x="66" y="18" width="68" height="104" rx="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><circle class="g" cx="100" cy="52" r="14"/><path class="g" d="M78 98 Q78 74 100 74 Q122 74 122 98"/><rect class="gaf" x="76" y="104" width="22" height="8" rx="4"/><rect class="gf" x="102" y="104" width="18" height="8" rx="4" opacity=".4"/></g>
+  <path class="gaf" d="M160 40 c-6-8-18-2-12 8 l12 12 l12-12 c6-10-6-16-12-8z"/>`},
+ lanes(){return `<path class="g" d="M20 134 L92 30 M180 134 L108 30"/><path class="g" stroke-dasharray="10 8" d="M100 134 L100 30"/><path d="M28 134 L92 34 L108 34 L172 134 Z" fill="var(--green)" opacity=".18"/>`+
+  [[52,104,16],[150,96,12],[124,62,8]].map(([x,y,h])=>`<path class="gaf" d="M${x} ${y-h} L${x+h*.45} ${y} L${x-h*.45} ${y} Z"/><rect class="ga" x="${x-h*.75}" y="${y-h-4}" width="${h*1.5}" height="${h+7}"/>`).join('')},
+ bench(){const v=[13.8,23.4,28.2],L=['FP32','FP16','INT8'];return `<line class="g" x1="20" y1="122" x2="184" y2="122"/>`+v.map((n,i)=>{const h=n/30*96,x=34+i*52;return `<rect class="${i==2?'gaf':'gf'}" x="${x}" y="${122-h}" width="34" height="${h}"/><text x="${x+17}" y="${116-h}" text-anchor="middle" font-size="12" font-family="Space Grotesk" fill="var(--ink)">${n}</text><text x="${x+17}" y="136" text-anchor="middle" font-size="10" font-family="Inter" fill="var(--soft)">${L[i]}</text>`}).join('')},
+ pose(){const k={h:[100,30],n:[100,48],ls:[86,52],rs:[114,52],le:[76,72],re:[128,38],lw:[72,92],rw:[140,20],hp:[100,88],lk:[90,110],rk:[110,110],la:[86,132],ra:[114,132]};
+  const b=[['n','ls'],['n','rs'],['ls','le'],['le','lw'],['rs','re'],['re','rw'],['n','hp'],['hp','lk'],['lk','la'],['hp','rk'],['rk','ra']];
+  return b.map(([a,c])=>`<line class="${c=='re'||c=='rw'?'ga':'g'}" x1="${k[a][0]}" y1="${k[a][1]}" x2="${k[c][0]}" y2="${k[c][1]}"/>`).join('')+`<circle class="g" cx="100" cy="30" r="10"/>`+Object.entries(k).filter(e=>e[0]!='h').map(([n,[x,y]])=>`<circle class="${n=='re'||n=='rw'?'gaf':'gf'}" cx="${x}" cy="${y}" r="3"/>`).join('')+`<path class="ga" d="M150 36 L174 36 M166 28 L174 36 L166 44"/><text x="152" y="60" font-size="11" font-family="Space Grotesk" fill="var(--green)">vol +</text>`},
+ route(){const st=[[34,110],[92,52],[156,88]];return `<path class="g" stroke-dasharray="3 6" d="M34 110 C54 60 70 50 92 52 S140 50 156 88"/>`+st.map(([x,y],i)=>`<path class="${i==2?'gaf':'gf'}" d="M${x} ${y} c-10-14-10-28 0-28 s10 14 0 28z"/><circle cx="${x}" cy="${y-20}" r="3.5" fill="var(--bg)"/>`).join('')+`<text x="140" y="116" font-size="11" font-family="Space Grotesk" fill="var(--green)">45 min · bike</text>`}
+};
+const svg=id=>`<svg viewBox="0 0 200 140" role="img" aria-label="">${G[id]()}</svg>`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('plates').innerHTML=P.map(p=>`<a class="plate" href="#${p.id}">${svg(p.id)}<b>${esc(p.name)}</b><span>${esc(p.short)}</span></a>`).join('')+
+ `<a class="plate count" href="#work"><strong>${P.length}</strong><span>projects this year, from Jetson benchmarks to a drone that finds fires</span></a>`;
+
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj" id="${p.id}">
+ ${svg(p.id)}
+ <div><p class="tag">${esc(p.tag)} · ${esc(p.date)}</p><h3>${esc(p.name)}</h3><p>${esc(p.body)}</p>
+ ${p.bench?`<div class="bench">${p.bench.map(([l,v],i)=>`<div class="${i==2?'best':''}"><span>${l}</span><i style="width:${v/28.2*100}%"></i><em>${v} FPS/W</em></div>`).join('')}</div>`:''}
+ <div class="plinks">${p.links.map(([t,u])=>`<a href="${esc(u)}">${esc(t)} →</a>`).join('')}</div></div>
+ <ul class="facts">${p.facts.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('')}</ul>
+</article>`).join('');
+
+document.getElementById('skills').innerHTML=skills.map(s=>`<li>${esc(s)}</li>`).join('');
+}
+</script>
+</body>
+</html>
